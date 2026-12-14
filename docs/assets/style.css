@@ -106,13 +106,12 @@ p code, li code, .inline-code {
   border-radius: 7px;
   display: grid;
   place-items: center;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-  color: #d8d4cb;
+  color: #e4e1d9;
   background: #070707;
   flex-shrink: 0;
 }
+
+.brand .mark svg { width: 15px; height: 15px; display: block; }
 
 .brand .brand-sub {
   color: var(--dim);
