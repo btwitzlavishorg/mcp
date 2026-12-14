@@ -1,5 +1,11 @@
 # 🚀 Smart Research Assistant MCP Server
 
+[![Docs](https://img.shields.io/badge/docs-live-38bdf8)](https://btwitzlavishorg.github.io/mcp/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-FastMCP-818cf8)](https://modelcontextprotocol.io/)
+
+> 📖 **Documentation site:** https://btwitzlavishorg.github.io/mcp/
+
 > A production-grade Model Context Protocol (MCP) server built with pure Python, **FastMCP**, **aiosqlite**, and **pypdf**. Enables LLMs and AI Agents to securely manage research notes, extract & search PDF documents, perform sliding-window RAG retrieval, inspect SQLite database schemas, and run safe dynamic SQL queries.
 
 ---
@@ -63,7 +69,8 @@ SmartResearchMCP/
 ├── .gitignore             # Git ignore definitions
 ├── database/              # SQLite database directory (research.db)
 ├── uploads/               # PDF upload directory
-└── logs/                  # Application logs
+├── logs/                  # Application logs
+└── docs/                  # GitHub Pages documentation site
 ```
 
 ---
@@ -78,8 +85,8 @@ SmartResearchMCP/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/SmartResearchMCP.git
-cd SmartResearchMCP
+git clone https://github.com/btwitzlavishorg/mcp.git
+cd mcp
 
 # Create and activate virtual environment
 python3 -m venv venv

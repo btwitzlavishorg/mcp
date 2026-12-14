@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Research Assistant — MCP Server</title>
+<meta name="description" content="Production-grade Model Context Protocol server in pure Python. Manage research notes, search PDFs, run sliding-window RAG retrieval, inspect SQLite schemas, and execute safe read-only SQL." />
+<meta property="og:title" content="Smart Research Assistant — MCP Server" />
+<meta property="og:description" content="Notes, PDFs, RAG retrieval, and safe SQL for AI agents — a production-grade MCP server built with FastMCP, aiosqlite, and pypdf." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://btwitzlavishorg.github.io/mcp/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 42V22l12 12 12-12v20' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Smart Research Assistant home">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V7l7 7 7-7v10"/></svg>
+      </span>
+      Smart Research Assistant
+      <span class="badge" style="margin-left:2px">MCP</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#tools">Tools</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#security">Security</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/btwitzlavishorg/mcp" aria-label="GitHub repository" title="View on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Model Context Protocol · Python 3.10+</span>
+        <h1>Give your AI agent a<br /><span class="gradient-text">research workspace.</span></h1>
+        <p class="lead">
+          A production-grade MCP server for notes, PDF intelligence, sliding-window RAG,
+          and safe read-only SQL — built with pure Python, FastMCP, aiosqlite, and pypdf.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quickstart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Quickstart
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/btwitzlavishorg/mcp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <div class="badges">
+          <span class="badge"><b>14</b> tools</span>
+          <span class="badge"><b>3</b> resources</span>
+          <span class="badge"><b>2</b> prompts</span>
+          <span class="badge">FastMCP</span>
+          <span class="badge">SQLite</span>
+          <span class="badge">MIT</span>
+        </div>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Demo terminal output">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>~/mcp — demo.py</span></div>
+        <pre><span class="c-dim">$</span> <span class="c-cmd">PYTHONPATH=. python demo.py</span>
+
+<span class="c-dim">1.</span> SERVER HEALTH &amp; STATUS CHECK
+   app: <span class="c-str">Smart Research Assistant</span>
+   version: <span class="c-str">1.0.0</span>
+
+<span class="c-dim">2.</span> NOTE MANAGEMENT TOOLS
+   <span class="c-ok">✓</span> saved note #1 <span class="c-key">"MCP Protocol Architecture"</span>
+   <span class="c-ok">✓</span> search 'vector' → 1 match
+
+<span class="c-dim">3.</span> PDF PROCESSING
+   <span class="c-ok">✓</span> read_pdf · 2 pages
+   <span class="c-ok">✓</span> tracked 1 document
+
+<span class="c-dim">4.</span> RAG RETRIEVAL
+   <span class="c-ok">✓</span> query_rag · top score <span class="c-str">0.647</span>
+
+<span class="c-dim">5.</span> SQL SECURITY GUARD
+   <span class="c-ok">✓</span> SELECT allowed
+   <span class="c-ok">✓</span> DELETE blocked
+
+<span class="c-dim">6.</span> RESOURCES &amp; PROMPTS
+   <span class="c-ok">✓</span> research:///notes/latest
+
+<span class="c-ok">✅ ALL SYSTEMS READY</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Capabilities</div>
+        <h2>Everything a research agent needs, in one server</h2>
+        <p>Five focused modules expose a clean, typed tool surface over stdio or SSE — with zero external services to run.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 11h8M8 15h6"/></svg></div>
+          <h3>Research notes</h3>
+          <p>Create, fetch, list, search, and delete notes with tags. Newest-first listing and keyword search across titles and bodies.</p>
+          <span class="card-file">note_tools.py</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg></div>
+          <h3>PDF intelligence</h3>
+          <p>Page-bounded text extraction, snippet search with page citations, outline previews, and tracked document metadata.</p>
+          <span class="card-file">pdf_tools.py</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></div>
+          <h3>RAG retrieval</h3>
+          <p>Sliding-window chunking with overlap, persisted to SQLite, ranked by a pure-Python TF-IDF relevance score. No vector DB required.</p>
+          <span class="card-file">rag_tools.py</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+          <h3>Safe SQL access</h3>
+          <p>Schema introspection plus read-only query execution guarded by a statement whitelist, destructive-keyword rejection, and row caps.</p>
+          <span class="card-file">db_tools.py</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <h3>Resources &amp; prompts</h3>
+          <p>Attach live context via <code>research:///</code> URIs and run pre-engineered research and PDF Q&amp;A prompt templates.</p>
+          <span class="card-file">resource_handlers.py · prompt_handlers.py</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Clean protocol transport</h3>
+          <p>JSON-RPC 2.0 over stdio or SSE, with zero stdout pollution, path-traversal shielding, and async non-blocking database I/O.</p>
+          <span class="card-file">server.py · settings.py</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Tool reference</div>
+        <h2>14 typed tools, ready to call</h2>
+        <p>Filter by module or search by name. Every tool returns a structured JSON payload with an explicit <code>status</code> field.</p>
+      </div>
+
+      <div class="tool-controls">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="tool-search" placeholder="Search tools…" aria-label="Search tools" />
+        </label>
+        <div class="filter-pills" role="group" aria-label="Filter tools by module">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="notes">Notes</button>
+          <button class="pill" data-filter="pdf">PDF</button>
+          <button class="pill" data-filter="rag">RAG</button>
+          <button class="pill" data-filter="db">SQL</button>
+          <button class="pill" data-filter="system">System</button>
+        </div>
+      </div>
+
+      <div class="tool-grid" id="tool-grid">
+        <article class="tool-card" data-category="system" data-keywords="health status version environment">
+          <div class="tool-top"><span class="tool-name">health_check</span><span class="tool-tag">System</span></div>
+          <p>Returns server status, app version, and the active database path.</p>
+          <code class="tool-sig">health_check() → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="notes" data-keywords="save create note tags title content">
+          <div class="tool-top"><span class="tool-name">save_note</span><span class="tool-tag">Notes</span></div>
+          <p>Persist a new research note with a title, body, and comma-separated tags.</p>
+          <code class="tool-sig">save_note(title, content, tags="") → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="notes" data-keywords="get fetch note id">
+          <div class="tool-top"><span class="tool-name">get_note</span><span class="tool-tag">Notes</span></div>
+          <p>Fetch a single note, including content and timestamps, by numeric ID.</p>
+          <code class="tool-sig">get_note(note_id: int) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="notes" data-keywords="list recent notes newest tag filter">
+          <div class="tool-top"><span class="tool-name">list_notes</span><span class="tool-tag">Notes</span></div>
+          <p>List the newest notes first, optionally filtered by a tag substring.</p>
+          <code class="tool-sig">list_notes(limit=10, tag_filter=None) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="notes" data-keywords="search find keyword title body full text">
+          <div class="tool-top"><span class="tool-name">search_notes</span><span class="tool-tag">Notes</span></div>
+          <p>Keyword search across note titles and bodies, ordered newest first.</p>
+          <code class="tool-sig">search_notes(query: str) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="notes" data-keywords="delete remove note id">
+          <div class="tool-top"><span class="tool-name">delete_note</span><span class="tool-tag">Notes</span></div>
+          <p>Delete a note by ID and report whether a row was actually removed.</p>
+          <code class="tool-sig">delete_note(note_id: int) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="pdf" data-keywords="read extract text pages pdf range">
+          <div class="tool-top"><span class="tool-name">read_pdf</span><span class="tool-tag">PDF</span></div>
+          <p>Extract text from a page range to avoid token overflow, and track the document.</p>
+          <code class="tool-sig">read_pdf(filename, start_page=1, end_page=None) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="pdf" data-keywords="search find keyword snippet page citation pdf">
+          <div class="tool-top"><span class="tool-name">search_pdf</span><span class="tool-tag">PDF</span></div>
+          <p>Find keywords across pages and return contextual snippets with page numbers.</p>
+          <code class="tool-sig">search_pdf(filename, query: str) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="pdf" data-keywords="summarize preview outline pages pdf">
+          <div class="tool-top"><span class="tool-name">summarize_pdf</span><span class="tool-tag">PDF</span></div>
+          <p>Generate a per-page text preview to quickly outline a document.</p>
+          <code class="tool-sig">summarize_pdf(filename, max_chars_per_page=500) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="pdf" data-keywords="list documents tracked metadata size pages">
+          <div class="tool-top"><span class="tool-name">list_documents</span><span class="tool-tag">PDF</span></div>
+          <p>List tracked PDFs with file size, page count, and processing timestamps.</p>
+          <code class="tool-sig">list_documents() → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="rag" data-keywords="ingest chunk window overlap vector rag pdf">
+          <div class="tool-top"><span class="tool-name">ingest_document_rag</span><span class="tool-tag">RAG</span></div>
+          <p>Chunk a PDF into overlapping windows and store them in SQLite for retrieval.</p>
+          <code class="tool-sig">ingest_document_rag(filename, chunk_size=500, overlap=50) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="rag" data-keywords="query rag search tfidf score top k context">
+          <div class="tool-top"><span class="tool-name">query_rag</span><span class="tool-tag">RAG</span></div>
+          <p>Rank stored chunks with TF-IDF term relevance and return the top-K context.</p>
+          <code class="tool-sig">query_rag(query, filename=None, top_k=5) → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="db" data-keywords="schema tables columns primary key introspect sql">
+          <div class="tool-top"><span class="tool-name">get_table_schema</span><span class="tool-tag">SQL</span></div>
+          <p>Introspect every user table, its columns, types, and primary keys.</p>
+          <code class="tool-sig">get_table_schema() → dict</code>
+        </article>
+
+        <article class="tool-card" data-category="db" data-keywords="execute select query read only sql limit rows">
+          <div class="tool-top"><span class="tool-name">execute_query</span><span class="tool-tag">SQL</span></div>
+          <p>Run guarded, read-only SQL with a hard cap of 200 returned rows.</p>
+          <code class="tool-sig">execute_query(query: str, limit=50) → dict</code>
+        </article>
+
+        <div class="empty-state" id="tool-empty">No tools match that filter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Architecture</div>
+        <h2>A thin protocol layer over plain SQLite</h2>
+        <p>No brokers, no external database, no vector service. The server speaks JSON-RPC 2.0 and keeps all state in a local SQLite file.</p>
+      </div>
+
+      <div class="arch-wrap">
+        <svg viewBox="0 0 900 340" role="img" aria-label="Architecture diagram: MCP clients connect over JSON-RPC to the FastMCP server, which uses tools, resources and prompts to access SQLite and PDF uploads.">
+          <defs>
+            <linearGradient id="gAccent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#818cf8"/>
+            </linearGradient>
+            <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#34d399"/>
+              <stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+
+          <style>
+            .box { fill: rgba(148,163,184,0.06); stroke: rgba(148,163,184,0.28); stroke-width: 1.2; }
+            .box-accent { fill: rgba(56,189,248,0.08); stroke: rgba(56,189,248,0.5); stroke-width: 1.4; }
+            .box-green { fill: rgba(52,211,153,0.07); stroke: rgba(52,211,153,0.4); stroke-width: 1.2; }
+            .t { fill: #cbd5e1; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+            .s { fill: #7d8ca3; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+            .lbl { fill: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+            .wire { stroke: #38bdf8; stroke-width: 1.4; stroke-dasharray: 5 5; fill: none; marker-end: url(#arrow); }
+          </style>
+
+          <!-- Clients -->
+          <rect class="box" x="20" y="52" width="190" height="236" rx="14"/>
+          <text class="t" x="115" y="80" text-anchor="middle">MCP Clients</text>
+          <text class="s" x="115" y="98" text-anchor="middle">JSON-RPC 2.0</text>
+
+          <rect class="box" x="38" y="116" width="154" height="40" rx="9"/>
+          <text class="t" x="115" y="141" text-anchor="middle">Claude Desktop</text>
+
+          <rect class="box" x="38" y="168" width="154" height="40" rx="9"/>
+          <text class="t" x="115" y="193" text-anchor="middle">Cursor IDE</text>
+
+          <rect class="box" x="38" y="220" width="154" height="40" rx="9"/>
+          <text class="t" x="115" y="245" text-anchor="middle">FastMCP Inspector</text>
+
+          <!-- Wires to server -->
+          <path class="wire" d="M212 240 C 250 240, 250 170, 288 170"/>
+          <text class="lbl" x="228" y="212">stdio / SSE</text>
+
+          <!-- Server -->
+          <rect class="box-accent" x="292" y="52" width="250" height="236" rx="14"/>
+          <text class="t" x="417" y="80" text-anchor="middle">FastMCP Server</text>
+          <text class="s" x="417" y="98" text-anchor="middle">server.py</text>
+
+          <rect class="box" x="310" y="116" width="214" height="38" rx="8"/>
+          <text class="s" x="417" y="139" text-anchor="middle">14 tools · 3 resources · 2 prompts</text>
+
+          <rect class="box" x="310" y="166" width="102" height="38" rx="8"/>
+          <text class="s" x="361" y="189" text-anchor="middle">note_tools</text>
+
+          <rect class="box" x="422" y="166" width="102" height="38" rx="8"/>
+          <text class="s" x="473" y="189" text-anchor="middle">pdf_tools</text>
+
+          <rect class="box" x="310" y="216" width="102" height="38" rx="8"/>
+          <text class="s" x="361" y="239" text-anchor="middle">rag_tools</text>
+
+          <rect class="box" x="422" y="216" width="102" height="38" rx="8"/>
+          <text class="s" x="473" y="239" text-anchor="middle">db_tools</text>
+
+          <!-- Wires to storage -->
+          <path class="wire" d="M546 140 C 590 140, 590 108, 628 108"/>
+          <path class="wire" d="M546 200 C 590 200, 590 232, 628 232"/>
+
+          <!-- Storage -->
+          <rect class="box-green" x="632" y="52" width="248" height="236" rx="14"/>
+          <text class="t" x="756" y="80" text-anchor="middle">Local Storage</text>
+          <text class="s" x="756" y="98" text-anchor="middle">settings.py paths</text>
+
+          <rect class="box" x="650" y="116" width="212" height="58" rx="9"/>
+          <text class="t" x="756" y="139" text-anchor="middle">SQLite · research.db</text>
+          <text class="s" x="756" y="157" text-anchor="middle">notes · documents · chunks</text>
+
+          <rect class="box" x="650" y="192" width="212" height="58" rx="9"/>
+          <text class="t" x="756" y="215" text-anchor="middle">uploads/</text>
+          <text class="s" x="756" y="233" text-anchor="middle">source PDF documents</text>
+
+          <text class="lbl" x="565" y="128">aiosqlite</text>
+          <text class="lbl" x="565" y="224">pypdf</text>
+        </svg>
+
+        <div class="arch-legend">
+          <span><i style="background:#38bdf8"></i> Protocol / client edge</span>
+          <span><i style="background:#818cf8"></i> Server core</span>
+          <span><i style="background:#34d399"></i> Local persistence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICKSTART ================= -->
+  <section id="quickstart">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Quickstart</div>
+        <h2>Running in under two minutes</h2>
+        <p>Requires Python 3.10+. Everything runs locally; no API keys or external services are needed.</p>
+      </div>
+
+      <div class="quickstart-grid">
+        <div class="step-list">
+          <div class="step">
+            <div class="step-head"><span class="step-num">1</span><h3>Clone and install</h3></div>
+            <div class="code-block">
+              <div class="code-head"><span>bash</span><button class="copy-btn">Copy</button></div>
+<pre>git clone https://github.com/btwitzlavishorg/mcp.git
+cd mcp
+
+python3 -m venv venv
+source venv/bin/activate        <span style="color:#64748b"># Windows: venv\Scripts\activate</span>
+
+pip install -r requirements.txt</pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-head"><span class="step-num">2</span><h3>Verify the installation</h3></div>
+            <div class="code-block">
+              <div class="code-head"><span>bash · optional</span><button class="copy-btn">Copy</button></div>
+<pre>PYTHONPATH=. python test_integration.py</pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-head"><span class="step-num">3</span><h3>Connect your client</h3></div>
+            <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem">
+              Add this block to <code>claude_desktop_config.json</code>, or the equivalent MCP config in Cursor.
+            </p>
+            <div class="code-block">
+              <div class="code-head"><span>json</span><button class="copy-btn">Copy</button></div>
+<pre>{
+  "mcpServers": {
+    "smart-research": {
+      "command": "/absolute/path/to/mcp/venv/bin/python",
+      "args": ["/absolute/path/to/mcp/server.py"],
+      "env": { "PYTHONPATH": "/absolute/path/to/mcp" }
+    }
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step">
+            <div class="step-head"><span class="step-num">4</span><h3>Pick a run mode</h3></div>
+            <div class="run-grid" style="grid-template-columns:1fr">
+              <div class="run-card">
+                <h3><span aria-hidden="true">🧪</span> Browser inspector</h3>
+                <p class="run-desc">Explore tools, resources, and prompts interactively.</p>
+                <div class="code-block">
+                  <div class="code-head"><span>bash</span><button class="copy-btn">Copy</button></div>
+<pre>PYTHONPATH=. venv/bin/fastmcp dev inspector server.py</pre>
+                </div>
+              </div>
+
+              <div class="run-card">
+                <h3><span aria-hidden="true">▶️</span> Live demo</h3>
+                <p class="run-desc">Exercise all tools, resources, prompts, and security guards.</p>
+                <div class="code-block">
+                  <div class="code-head"><span>bash</span><button class="copy-btn">Copy</button></div>
+<pre>PYTHONPATH=. python demo.py</pre>
+                </div>
+              </div>
+
+              <div class="run-card">
+                <h3><span aria-hidden="true">🖥️</span> Production stdio server</h3>
+                <p class="run-desc">Standalone transport for Claude Desktop and Cursor.</p>
+                <div class="code-block">
+                  <div class="code-head"><span>bash</span><button class="copy-btn">Copy</button></div>
+<pre>PYTHONPATH=. python server.py</pre>
+                </div>
+              </div>
+
+              <div class="run-card">
+                <h3><span aria-hidden="true">🌐</span> SSE HTTP server</h3>
+                <p class="run-desc">Expose the server over HTTP on port 8000.</p>
+                <div class="code-block">
+                  <div class="code-head"><span>bash</span><button class="copy-btn">Copy</button></div>
+<pre>PYTHONPATH=. venv/bin/fastmcp run \
+  --transport sse --port 8000 server.py</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECURITY ================= -->
+  <section id="security">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Security</div>
+        <h2>Safe by default for agent use</h2>
+        <p>Guardrails are enforced in the server layer, so a misbehaving model cannot destroy data or escape the uploads directory.</p>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-item">
+          <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div>
+            <h3>Read-only SQL guard</h3>
+            <p>Only <code>SELECT</code>, <code>PRAGMA</code>, and <code>EXPLAIN</code> pass the whitelist. Destructive keywords are rejected before execution.</p>
+          </div>
+        </div>
+
+        <div class="security-item">
+          <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div>
+          <div>
+            <h3>Bounded query output</h3>
+            <p>Every dynamic query is capped at 200 rows to protect the agent's context window and the server's memory.</p>
+          </div>
+        </div>
+
+        <div class="security-item">
+          <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+          <div>
+            <h3>Path traversal shield</h3>
+            <p>All PDF access is anchored inside <code>uploads/</code> with <code>pathlib.Path</code>; files outside it are unreachable.</p>
+          </div>
+        </div>
+
+        <div class="security-item">
+          <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="3"/></svg></div>
+          <div>
+            <h3>Clean stdio stream</h3>
+            <p>No stray <code>print()</code> calls pollute stdout, preserving JSON-RPC 2.0 frames on the stdio transport.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section style="padding-top:8px">
+    <div class="container">
+      <div class="arch-wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:1.35rem;letter-spacing:-.02em">Clone it, wire it up, start researching.</h2>
+          <p style="margin:0;color:var(--muted);font-size:.93rem">The full source, tests, and configuration live on GitHub.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://github.com/btwitzlavishorg/mcp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg>
+            github.com/btwitzlavishorg/mcp
+          </a>
+          <a class="btn btn-ghost" href="#quickstart">Quickstart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Smart Research Assistant · MIT License</span>
+    <div class="footer-links">
+      <a href="https://github.com/btwitzlavishorg/mcp">Source</a>
+      <a href="https://github.com/btwitzlavishorg/mcp/issues">Issues</a>
+      <a href="https://modelcontextprotocol.io">MCP Spec</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
