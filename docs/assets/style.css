@@ -490,20 +490,6 @@ section { padding: 64px 0; }
 
 .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 
-.tool-count {
-  margin-left: auto;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-@media (max-width: 620px) {
-  .tool-count { margin-left: 0; }
-  .search-box { max-width: none; }
-}
-
 .pill {
   appearance: none;
   border: 1px solid var(--border);

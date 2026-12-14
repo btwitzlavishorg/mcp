@@ -100,9 +100,8 @@
   // ---------- Tool explorer ----------
   var toolCards = Array.prototype.slice.call(document.querySelectorAll(".tool-card"));
   var toolSearch = document.getElementById("tool-search");
-  var pills = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
   var emptyState = document.getElementById("tool-empty");
-  var countLabel = document.getElementById("tool-count");
   var activeCategory = "all";
 
   function applyFilters() {
@@ -110,7 +109,7 @@
     var visible = 0;
     toolCards.forEach(function (card) {
       var cat = card.getAttribute("data-category");
-      var hay = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+      var hay = (card.textContent + " " + card.getAttribute("data-keywords")).toLowerCase();
       var matchesCat = activeCategory === "all" || cat === activeCategory;
       var matchesQuery = !q || hay.indexOf(q) !== -1;
       var show = matchesCat && matchesQuery;
@@ -118,36 +117,15 @@
       if (show) visible++;
     });
     if (emptyState) emptyState.style.display = visible ? "none" : "block";
-    if (countLabel) {
-      var total = toolCards.length;
-      countLabel.textContent = visible === total
-        ? total + " tools"
-        : "Showing " + visible + " of " + total + " tools";
-    }
   }
 
-  if (toolSearch) {
-    toolSearch.addEventListener("input", applyFilters);
-    toolSearch.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        toolSearch.value = "";
-        applyFilters();
-      }
-    });
-  }
+  if (toolSearch) toolSearch.addEventListener("input", applyFilters);
 
   pills.forEach(function (pill) {
-    pill.setAttribute("aria-pressed", pill.getAttribute("data-filter") === activeCategory ? "true" : "false");
     pill.addEventListener("click", function () {
       activeCategory = pill.getAttribute("data-filter");
-      pills.forEach(function (p) {
-        var isActive = p === pill;
-        p.classList.toggle("active", isActive);
-        p.setAttribute("aria-pressed", String(isActive));
-      });
+      pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
       applyFilters();
     });
   });
-
-  if (toolCards.length) applyFilters();
 })();
