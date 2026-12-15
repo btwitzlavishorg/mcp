@@ -2,6 +2,59 @@
 (function () {
   "use strict";
 
+  // ---------- Scroll reveal ----------
+  var revealTargets = [
+    ".hero-grid > div",
+    ".terminal",
+    ".section-head",
+    ".card",
+    ".tool-card",
+    ".arch-wrap",
+    ".step",
+    ".security-item",
+    ".cta-panel"
+  ];
+
+  var revealEls = [];
+  revealTargets.forEach(function (selector) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
+      if (revealEls.indexOf(el) === -1) revealEls.push(el);
+    });
+  });
+
+  revealEls.forEach(function (el) {
+    el.classList.add("reveal");
+    var parent = el.parentElement;
+    if (!parent) return;
+    var siblings = Array.prototype.filter.call(parent.children, function (child) {
+      return child.classList.contains("reveal");
+    });
+    var index = siblings.indexOf(el);
+    if (index > 0) {
+      el.style.setProperty("--reveal-delay", Math.min(index * 55, 240) + "ms");
+    }
+  });
+
+  var prefersReducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (revealEls.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -8% 0px" });
+
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    }
+  }
+
   // ---------- Mobile nav ----------
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");

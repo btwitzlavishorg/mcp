@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css" />
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -53,7 +54,7 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="reveal">
         <div class="meta-line">
           <span class="rule"></span>
           Model Context Protocol
@@ -85,7 +86,7 @@
         </div>
       </div>
 
-      <div class="terminal" role="img" aria-label="Demo terminal output">
+      <div class="terminal reveal" role="img" aria-label="Demo terminal output">
         <div class="terminal-bar"><i></i><i></i><i></i><span>~/mcp — demo.py</span></div>
         <pre><span class="c-dim">$</span> <span class="c-cmd">PYTHONPATH=. python demo.py</span>
 
@@ -119,49 +120,49 @@
   <!-- ================= FEATURES ================= -->
   <section id="features">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker"><b>01</b> Capabilities</div>
         <h2>Everything the workspace needs.</h2>
         <p>Five focused modules expose a clean, typed tool surface over stdio or SSE — with no external services to operate.</p>
       </div>
 
       <div class="feature-grid">
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 11h8M8 15h6"/></svg></div>
           <h3>Research notes</h3>
           <p>Create, fetch, list, search, and delete notes with tags. Newest-first listing and keyword search across titles and bodies.</p>
           <span class="card-file">note_tools.py</span>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg></div>
           <h3>PDF intelligence</h3>
           <p>Page-bounded text extraction, snippet search with page citations, outline previews, and tracked document metadata.</p>
           <span class="card-file">pdf_tools.py</span>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></div>
           <h3>RAG retrieval</h3>
           <p>Sliding-window chunking with overlap, persisted to SQLite and ranked by a pure-Python TF-IDF relevance score.</p>
           <span class="card-file">rag_tools.py</span>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
           <h3>Safe SQL access</h3>
           <p>Schema introspection plus read-only query execution guarded by a statement whitelist, keyword rejection, and row caps.</p>
           <span class="card-file">db_tools.py</span>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
           <h3>Resources &amp; prompts</h3>
           <p>Attach live context through <code>research:///</code> URIs and run pre-engineered research and PDF Q&amp;A prompt templates.</p>
           <span class="card-file">resource_handlers.py · prompt_handlers.py</span>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Clean transport</h3>
           <p>JSON-RPC 2.0 over stdio or SSE, with zero stdout pollution, path-traversal shielding, and async non-blocking I/O.</p>
@@ -174,7 +175,7 @@
   <!-- ================= TOOLS ================= -->
   <section id="tools">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker"><b>02</b> Tool reference</div>
         <h2>Fourteen typed tools.</h2>
         <p>Filter by module or search by name. Every tool returns a structured payload with an explicit <code>status</code> field.</p>
@@ -197,85 +198,85 @@
       </div>
 
       <div class="tool-grid" id="tool-grid">
-        <article class="tool-card" data-category="system" data-keywords="health status version environment">
+        <article class="tool-card reveal" data-category="system" data-keywords="health status version environment">
           <div class="tool-top"><span class="tool-name">health_check</span><span class="tool-tag">System</span></div>
           <p>Returns server status, app version, and the active database path.</p>
           <code class="tool-sig">health_check() → dict</code>
         </article>
 
-        <article class="tool-card" data-category="notes" data-keywords="save create note tags title content">
+        <article class="tool-card reveal" data-category="notes" data-keywords="save create note tags title content">
           <div class="tool-top"><span class="tool-name">save_note</span><span class="tool-tag">Notes</span></div>
           <p>Persist a new research note with a title, body, and comma-separated tags.</p>
           <code class="tool-sig">save_note(title, content, tags="") → dict</code>
         </article>
 
-        <article class="tool-card" data-category="notes" data-keywords="get fetch note id">
+        <article class="tool-card reveal" data-category="notes" data-keywords="get fetch note id">
           <div class="tool-top"><span class="tool-name">get_note</span><span class="tool-tag">Notes</span></div>
           <p>Fetch a single note, including content and timestamps, by numeric ID.</p>
           <code class="tool-sig">get_note(note_id: int) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="notes" data-keywords="list recent notes newest tag filter">
+        <article class="tool-card reveal" data-category="notes" data-keywords="list recent notes newest tag filter">
           <div class="tool-top"><span class="tool-name">list_notes</span><span class="tool-tag">Notes</span></div>
           <p>List the newest notes first, optionally filtered by a tag substring.</p>
           <code class="tool-sig">list_notes(limit=10, tag_filter=None) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="notes" data-keywords="search find keyword title body full text">
+        <article class="tool-card reveal" data-category="notes" data-keywords="search find keyword title body full text">
           <div class="tool-top"><span class="tool-name">search_notes</span><span class="tool-tag">Notes</span></div>
           <p>Keyword search across note titles and bodies, ordered newest first.</p>
           <code class="tool-sig">search_notes(query: str) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="notes" data-keywords="delete remove note id">
+        <article class="tool-card reveal" data-category="notes" data-keywords="delete remove note id">
           <div class="tool-top"><span class="tool-name">delete_note</span><span class="tool-tag">Notes</span></div>
           <p>Delete a note by ID and report whether a row was actually removed.</p>
           <code class="tool-sig">delete_note(note_id: int) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="pdf" data-keywords="read extract text pages pdf range">
+        <article class="tool-card reveal" data-category="pdf" data-keywords="read extract text pages pdf range">
           <div class="tool-top"><span class="tool-name">read_pdf</span><span class="tool-tag">PDF</span></div>
           <p>Extract text from a page range to avoid token overflow, and track the document.</p>
           <code class="tool-sig">read_pdf(filename, start_page=1, end_page=None) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="pdf" data-keywords="search find keyword snippet page citation pdf">
+        <article class="tool-card reveal" data-category="pdf" data-keywords="search find keyword snippet page citation pdf">
           <div class="tool-top"><span class="tool-name">search_pdf</span><span class="tool-tag">PDF</span></div>
           <p>Find keywords across pages and return contextual snippets with page numbers.</p>
           <code class="tool-sig">search_pdf(filename, query: str) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="pdf" data-keywords="summarize preview outline pages pdf">
+        <article class="tool-card reveal" data-category="pdf" data-keywords="summarize preview outline pages pdf">
           <div class="tool-top"><span class="tool-name">summarize_pdf</span><span class="tool-tag">PDF</span></div>
           <p>Generate a per-page text preview to quickly outline a document.</p>
           <code class="tool-sig">summarize_pdf(filename, max_chars_per_page=500) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="pdf" data-keywords="list documents tracked metadata size pages">
+        <article class="tool-card reveal" data-category="pdf" data-keywords="list documents tracked metadata size pages">
           <div class="tool-top"><span class="tool-name">list_documents</span><span class="tool-tag">PDF</span></div>
           <p>List tracked PDFs with file size, page count, and processing timestamps.</p>
           <code class="tool-sig">list_documents() → dict</code>
         </article>
 
-        <article class="tool-card" data-category="rag" data-keywords="ingest chunk window overlap vector rag pdf">
+        <article class="tool-card reveal" data-category="rag" data-keywords="ingest chunk window overlap vector rag pdf">
           <div class="tool-top"><span class="tool-name">ingest_document_rag</span><span class="tool-tag">RAG</span></div>
           <p>Chunk a PDF into overlapping windows and store them in SQLite for retrieval.</p>
           <code class="tool-sig">ingest_document_rag(filename, chunk_size=500, overlap=50) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="rag" data-keywords="query rag search tfidf score top k context">
+        <article class="tool-card reveal" data-category="rag" data-keywords="query rag search tfidf score top k context">
           <div class="tool-top"><span class="tool-name">query_rag</span><span class="tool-tag">RAG</span></div>
           <p>Rank stored chunks with TF-IDF term relevance and return the top-K context.</p>
           <code class="tool-sig">query_rag(query, filename=None, top_k=5) → dict</code>
         </article>
 
-        <article class="tool-card" data-category="db" data-keywords="schema tables columns primary key introspect sql">
+        <article class="tool-card reveal" data-category="db" data-keywords="schema tables columns primary key introspect sql">
           <div class="tool-top"><span class="tool-name">get_table_schema</span><span class="tool-tag">SQL</span></div>
           <p>Introspect every user table, its columns, types, and primary keys.</p>
           <code class="tool-sig">get_table_schema() → dict</code>
         </article>
 
-        <article class="tool-card" data-category="db" data-keywords="execute select query read only sql limit rows">
+        <article class="tool-card reveal" data-category="db" data-keywords="execute select query read only sql limit rows">
           <div class="tool-top"><span class="tool-name">execute_query</span><span class="tool-tag">SQL</span></div>
           <p>Run guarded, read-only SQL with a hard cap of 200 returned rows.</p>
           <code class="tool-sig">execute_query(query: str, limit=50) → dict</code>
@@ -289,13 +290,13 @@
   <!-- ================= ARCHITECTURE ================= -->
   <section id="architecture">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker"><b>03</b> Architecture</div>
         <h2>A thin layer over plain SQLite.</h2>
         <p>No brokers, no external database, no vector service. The server speaks JSON-RPC 2.0 and keeps all state in a local SQLite file.</p>
       </div>
 
-      <div class="arch-wrap">
+      <div class="arch-wrap reveal">
         <svg viewBox="0 0 900 340" role="img" aria-label="Architecture diagram: MCP clients connect over JSON-RPC to the FastMCP server, which uses tools, resources and prompts to access SQLite and PDF uploads.">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -379,7 +380,7 @@
   <!-- ================= QUICKSTART ================= -->
   <section id="quickstart">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker"><b>04</b> Quickstart</div>
         <h2>Running in under two minutes.</h2>
         <p>Requires Python 3.10+. Everything runs locally; no API keys or external services are needed.</p>
@@ -387,7 +388,7 @@
 
       <div class="quickstart-grid">
         <div class="step-list">
-          <div class="step">
+          <div class="step reveal">
             <div class="step-head"><span class="step-num">01</span><h3>Clone and install</h3></div>
             <div class="code-block">
               <div class="code-head"><span>bash</span><button class="copy-btn" type="button">Copy</button></div>
@@ -401,7 +402,7 @@ pip install -r requirements.txt</pre>
             </div>
           </div>
 
-          <div class="step">
+          <div class="step reveal">
             <div class="step-head"><span class="step-num">02</span><h3>Verify the installation</h3></div>
             <div class="code-block">
               <div class="code-head"><span>bash · optional</span><button class="copy-btn" type="button">Copy</button></div>
@@ -409,7 +410,7 @@ pip install -r requirements.txt</pre>
             </div>
           </div>
 
-          <div class="step">
+          <div class="step reveal">
             <div class="step-head"><span class="step-num">03</span><h3>Connect your client</h3></div>
             <p>Add this block to <code>claude_desktop_config.json</code>, or the equivalent MCP config in Cursor.</p>
             <div class="code-block">
@@ -428,7 +429,7 @@ pip install -r requirements.txt</pre>
         </div>
 
         <div class="step-list">
-          <div class="step">
+          <div class="step reveal">
             <div class="step-head"><span class="step-num">04</span><h3>Pick a run mode</h3></div>
             <div class="run-grid">
               <div class="run-card">
@@ -477,14 +478,14 @@ pip install -r requirements.txt</pre>
   <!-- ================= SECURITY ================= -->
   <section id="security">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker"><b>05</b> Security</div>
         <h2>Safe by default for agent use.</h2>
         <p>Guardrails are enforced in the server layer, so a misbehaving model cannot destroy data or escape the uploads directory.</p>
       </div>
 
       <div class="security-grid">
-        <div class="security-item">
+        <div class="security-item reveal">
           <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div>
             <h3>Read-only SQL guard</h3>
@@ -492,7 +493,7 @@ pip install -r requirements.txt</pre>
           </div>
         </div>
 
-        <div class="security-item">
+        <div class="security-item reveal">
           <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div>
           <div>
             <h3>Bounded query output</h3>
@@ -500,7 +501,7 @@ pip install -r requirements.txt</pre>
           </div>
         </div>
 
-        <div class="security-item">
+        <div class="security-item reveal">
           <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
           <div>
             <h3>Path traversal shield</h3>
@@ -508,7 +509,7 @@ pip install -r requirements.txt</pre>
           </div>
         </div>
 
-        <div class="security-item">
+        <div class="security-item reveal">
           <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="3"/></svg></div>
           <div>
             <h3>Clean stdio stream</h3>
@@ -522,7 +523,7 @@ pip install -r requirements.txt</pre>
   <!-- ================= CTA ================= -->
   <section style="padding-top:0;border-top:0">
     <div class="container">
-      <div class="cta-panel">
+      <div class="cta-panel reveal">
         <div>
           <h2>Clone it, wire it up, start researching.</h2>
           <p>The full source, tests, and configuration live on GitHub.</p>
